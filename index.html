@@ -3,13 +3,23 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" , viewport-fit="cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 , viewport-fit=cover">
     <title>Phantom Calendar</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div class="menu">
+        <button class="menuButton" id="menuButton">
+            <div class="menuIcon"></div>
+        </button>
+        <div class="menuContent" id="menuContent">
+            <div class="menuText" id="selMonth">Month</div>
+            <div class="menuText" id="selWeek">Week</div>
+        </div>
+    </div>
+
     <div class="container">
         <div class="header">
             <button class="nav" id="prev" aria-label="Previous Month">&#9664</button>
@@ -25,7 +35,7 @@
             <p id="detailSub">Select a date to steal it.</p>
         </div>
     </div>
-
+    <script src="https://kit.fontawesome.com/b9a1466691.js" crossorigin="anonymous"></script>
     <script src="index.js"></script>
 </body>
 

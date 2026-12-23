@@ -5,22 +5,44 @@ const viewDate = new Date(dateNow.getFullYear(), dateNow.getMonth(), 1);
 let selected = null;
 const grid = document.getElementById("grid");
 const monthShown = document.getElementById("month");
+const menuButton = document.getElementById("menuButton");
+const menuContent = document.getElementById("menuContent");
+let menuClose = true;
+let menuButtonSelected;
 
 // Change to Previous Month
-document.getElementById("prev").onclick = function(){
+document.getElementById("prev").onclick = function () {
     viewDate.setMonth(viewDate.getMonth() - 1);
-    render();
+    renderMonth();
 }
 
 // Change to Next Month
-document.getElementById("next").onclick = function(){
+document.getElementById("next").onclick = function () {
     viewDate.setMonth(viewDate.getMonth() + 1);
-    render();
+    renderMonth();
 }
 
-render();
+renderMonth();
 
-function render() {
+// Menu
+menuButton.onclick = function () {
+    const isOpen = menuButton.classList.contains("open");
+
+    if (isOpen) {
+        menuButton.classList.remove("open");
+        menuContent.classList.remove("open");
+        menuButton.classList.add("close");
+        menuContent.classList.add("close");
+    } else {
+         menuButton.classList.remove("close")
+         menuContent.classList.remove("close")
+        menuButton.classList.add("open");
+        menuContent.classList.add("open");
+    }
+}
+
+// Month
+function renderMonth() {
     // To Show the Month on the Banner
     const year = viewDate.getFullYear(), month = viewDate.getMonth();
     monthShown.innerHTML = monthNames[month].toUpperCase() + "<small>" + year + "</small>";
@@ -28,7 +50,7 @@ function render() {
     grid.innerHTML = "";
 
     // To Show the Days Based on the Month
-    
+
     const firstDay = new Date(year, month, 1).getDay();
     const totalDays = new Date(year, month + 1, 0).getDate();
 
@@ -45,7 +67,7 @@ function render() {
         dayTiles.className = "day" + (dow === 0 || dow === 6 ? " weekend" : "");
         dayTiles.textContent = day;
 
-        if (day === dateNow.getDate() && month === dateNow.getMonth() && year === dateNow.getFullYear()){
+        if (day === dateNow.getDate() && month === dateNow.getMonth() && year === dateNow.getFullYear()) {
             dayTiles.className += " today";
         }
 
@@ -57,14 +79,14 @@ function render() {
         dayTiles.setAttribute("aria-label", day[dow] + ", " + monthNames[month] + " " + day + ", " + year)
 
         dayTiles.addEventListener("click", () => pick(year, month, day));
-        grid.appendChild(dayTiles);        
+        grid.appendChild(dayTiles);
     }
 
-function pick(year , month, day){
-    selected = {year: year, month: month, day: day};
-    document.getElementById("detailTitle").textContent = monthNames[month] + " " + day;
-    document.getElementById("detailSub").textContent = days[new Date(year, month, day).getDay()] + ", " + year + ". Nothing Planned Yet";
-    render();
-    grid.querySelector(".selected").focus();
+    function pick(year, month, day) {
+        selected = { year: year, month: month, day: day };
+        document.getElementById("detailTitle").textContent = monthNames[month] + " " + day;
+        document.getElementById("detailSub").textContent = days[new Date(year, month, day).getDay()] + ", " + year + ". Nothing Planned Yet";
+        renderMonth();
+        grid.querySelector(".selected").focus();
     }
 }

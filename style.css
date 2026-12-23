@@ -42,7 +42,7 @@ body {
 .container {
     max-width: 760px;
     margin: 0 auto;
-    padding: 20px 14px 40px;
+    padding: 70px 14px 40px;
 }
 
 /* MonthBanner and Navigation */
@@ -158,20 +158,16 @@ body {
     visibility: hidden;
 }
 
-.day:hover {
-    background-color: var(--paper);
-    color: var(--ink);
-    transform: rotate(-3deg) scale(1.08);
-    z-index: 2;
-}
-
 .day.weekend {
     color: var(--red);
     background-color: hsl(0, 0%, 10%);
 }
 
-.day.weekend:hover {
+.day:hover {
     background-color: var(--paper);
+    color: var(--ink);
+    transform: rotate(-3deg) scale(1.08);
+    z-index: 2;
 }
 
 .day.today::after {
@@ -187,7 +183,7 @@ body {
     transform: rotate(-6deg);
 }
 
-@media screen and (max-width:600px){
+@media screen and (max-width:600px) {
     .day.today::after {
         font-size: 8px;
         right: 4px;
@@ -250,4 +246,76 @@ body {
     font-family: Arial, sans-serif;
     font-weight: 700;
     font-size: 15px;
+}
+
+.menuButton {
+    visibility: visible;
+    appearance: none;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    border: 0;
+    display: flex;
+    position: fixed;
+    height: clamp(85px, 15vw, 180px);
+    width: clamp(85px, 20vw, 180px);
+    background-color: var(--red);
+    clip-path: polygon(100% 0, 0 0, 0 100%);
+    z-index: 5;
+    transition: transform;
+}
+
+.menuButton:hover {
+    transform: scale(1.08);
+    background-color: var(--paper);
+}
+
+.menuIcon {
+    display: inline-block;
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    background: linear-gradient(var(--ink) 0 0) center 15% / 100% 14% no-repeat,
+        linear-gradient(var(--ink) 0 0) center 50% / 100% 14% no-repeat,
+        linear-gradient(var(--ink) 0 0) center 85% / 100% 14% no-repeat;
+    height: 75%;
+    width: 100%;
+    clip-path: polygon(70% 0%, 0% 0%, 0% 97%);
+}
+
+.menu .menuContent {
+    z-index: 4;
+    position: fixed;
+    translate: -100%;
+    background-color: var(--red);
+    height: clamp(85px, 15vw, 180px);
+    width: clamp(85px, 20vw, 180px);;
+    display: inline-block;
+    transition: transform;
+}
+
+.open {animation: slideIn 0.3s ease-out forwards}
+
+.close {animation: slideOut 0.2s ease-out forwards}
+
+@keyframes slideIn {
+    to{transform: translateX(100%)}
+}
+
+@keyframes slideOut {
+    from{transform: translateX(100%)}
+}
+
+.menuContent .menuText {
+    color: var(--paper);
+    font-family: Anton, Impact, sans-serif;
+    font-size: clamp(26px, 5vw, 60px);
+    letter-spacing: 1px;
+    padding-left: 9px;
+}
+
+.menuContent .menuText:hover {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: Anton, Impact, sans-serif;
 }
