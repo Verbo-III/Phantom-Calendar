@@ -7,22 +7,10 @@ const grid = document.getElementById("grid");
 const monthShown = document.getElementById("month");
 const menuButton = document.getElementById("menuButton");
 const menuContent = document.getElementById("menuContent");
-let menuClose = true;
-let menuButtonSelected;
-
-// Change to Previous Month
-document.getElementById("prev").onclick = function () {
-    viewDate.setMonth(viewDate.getMonth() - 1);
-    renderMonth();
-}
-
-// Change to Next Month
-document.getElementById("next").onclick = function () {
-    viewDate.setMonth(viewDate.getMonth() + 1);
-    renderMonth();
-}
-
-renderMonth();
+const selMonth = document.getElementById("selMonth");
+const selWeek = document.getElementById("selWeek");
+let mode = "month";
+let weekAnchor = new Date();
 
 // Menu
 menuButton.onclick = function () {
@@ -34,14 +22,57 @@ menuButton.onclick = function () {
         menuButton.classList.add("close");
         menuContent.classList.add("close");
     } else {
-         menuButton.classList.remove("close")
-         menuContent.classList.remove("close")
+        menuButton.classList.remove("close")
+        menuContent.classList.remove("close")
         menuButton.classList.add("open");
         menuContent.classList.add("open");
     }
 }
 
-// Month
+// Change to Previous Month or Week
+document.getElementById("prev").onclick = function () {
+    if (mode === "month") {
+        viewDate.setMonth(viewDate.getMonth() - 1);
+    } else {
+        weekAnchor.setDate(weekAnchor.getDate() - 7);
+    }
+    render();
+}
+
+// Change to Next Month or Week
+document.getElementById("next").onclick = function () {
+    if (mode === "month") {
+        viewDate.setMonth(viewDate.getMonth() + 1);
+    } else {
+        weekAnchor.setDate(weekAnchor.getDate() + 7);
+    }
+    render();
+}
+
+document.getElementById("selMonth").onclick = function () {
+    mode = "month";
+    render();
+}
+
+document.getElementById("selWeek").onclick = function () {
+    weekAnchor = selected
+        ? new Date(selected.year, selected.month, selected.day)
+        : new Date();
+    mode = "week";
+    render();
+}
+
+render();
+
+function render() {
+    selMonth.classList.toggle("selectedMode", mode === "month")
+    selWeek.classList.toggle("selectedMode", mode === "week")
+
+    if (mode === "month") renderMonth()
+    else renderWeek();
+}
+
+// Render Month
 function renderMonth() {
     // To Show the Month on the Banner
     const year = viewDate.getFullYear(), month = viewDate.getMonth();
@@ -76,17 +107,52 @@ function renderMonth() {
         }
 
         // For accessibility
-        dayTiles.setAttribute("aria-label", day[dow] + ", " + monthNames[month] + " " + day + ", " + year)
+        dayTiles.setAttribute("aria-label", days[dow] + ", " + monthNames[month] + " " + day + ", " + year);
 
         dayTiles.addEventListener("click", () => pick(year, month, day));
         grid.appendChild(dayTiles);
     }
+}
 
-    function pick(year, month, day) {
-        selected = { year: year, month: month, day: day };
-        document.getElementById("detailTitle").textContent = monthNames[month] + " " + day;
-        document.getElementById("detailSub").textContent = days[new Date(year, month, day).getDay()] + ", " + year + ". Nothing Planned Yet";
-        renderMonth();
-        grid.querySelector(".selected").focus();
+function pick(year, month, day) {
+    selected = { year: year, month: month, day: day };
+    document.getElementById("detailTitle").textContent = monthNames[month] + " " + day;
+    document.getElementById("detailSub").textContent = days[new Date(year, month, day).getDay()] + ", " + year + ". Nothing Planned Yet";
+    render();
+    grid.querySelector(".selected").focus();
+}
+
+// Render Week
+
+function renderWeek() {
+    const sundayDay = weekAnchor.getDate() - weekAnchor.getDay();
+    const start = new Date(weekAnchor.getFullYear(), weekAnchor.getMonth(), sundayDay);
+    grid.innerHTML = "";
+
+    for (let i = 0; i < 7; i++) {
+        const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        const day = date.getDate();
+        const dow = date.getDay();
+
+        const dayTiles = document.createElement("button");
+
+        dayTiles.className = "day" + (dow === 0 || dow === 6 ? " weekend" : "");
+        dayTiles.textContent = day;
+
+        if (day === dateNow.getDate() && month === dateNow.getMonth() && year === dateNow.getFullYear()) {
+            dayTiles.className += " today";
+        }
+
+        if (selected && selected.year === year && selected.month === month && selected.day === day) {
+            dayTiles.className += " selected";
+        }
+
+        // For accessibility
+        dayTiles.setAttribute("aria-label", days[dow] + ", " + monthNames[month] + " " + day + ", " + year);
+
+        dayTiles.addEventListener("click", () => pick(year, month, day));
+        grid.appendChild(dayTiles);
     }
 }

@@ -306,7 +306,7 @@ body {
     from{transform: translateX(100%)}
 }
 
-.menuContent .menuText {
+.menuText {
     color: var(--paper);
     font-family: Anton, Impact, sans-serif;
     font-size: clamp(26px, 5vw, 60px);
@@ -315,6 +315,14 @@ body {
 }
 
 .menuContent .menuText:hover {
+    cursor: pointer;
+    background: linear-gradient(to right, rgba(0,0,0,0), black);
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: Anton, Impact, sans-serif;
+}
+
+.selectedMode {
     background-color: var(--paper);
     color: var(--ink);
     font-family: Anton, Impact, sans-serif;
