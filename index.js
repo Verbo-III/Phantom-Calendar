@@ -4,6 +4,7 @@ const dateNow = new Date();
 const viewDate = new Date(dateNow.getFullYear(), dateNow.getMonth(), 1);
 let selected = null;
 const grid = document.getElementById("grid");
+const detail = document.getElementById("detail");
 const monthShown = document.getElementById("month");
 const menuButton = document.getElementById("menuButton");
 const menuContent = document.getElementById("menuContent");
@@ -50,6 +51,10 @@ document.getElementById("next").onclick = function () {
 }
 
 document.getElementById("selMonth").onclick = function () {
+    if (mode === "week") {
+        viewDate.setFullYear(weekAnchor.getFullYear(), weekAnchor.getMonth(), 1);
+    }
+    mode = "month";
     mode = "month";
     render();
 }
@@ -65,8 +70,9 @@ document.getElementById("selWeek").onclick = function () {
 render();
 
 function render() {
-    selMonth.classList.toggle("selectedMode", mode === "month")
-    selWeek.classList.toggle("selectedMode", mode === "week")
+    selMonth.classList.toggle("selectedMode", mode === "month");
+    selWeek.classList.toggle("selectedMode", mode === "week");
+    detail.classList.toggle("week", mode === "week");
 
     if (mode === "month") renderMonth()
     else renderWeek();
@@ -125,9 +131,27 @@ function pick(year, month, day) {
 // Render Week
 
 function renderWeek() {
-    const sundayDay = weekAnchor.getDate() - weekAnchor.getDay();
-    const start = new Date(weekAnchor.getFullYear(), weekAnchor.getMonth(), sundayDay);
+    const start = new Date(weekAnchor.getFullYear(), weekAnchor.getMonth(), weekAnchor.getDate() - weekAnchor.getDay());
+    const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
     grid.innerHTML = "";
+
+    let title;
+    let sub;
+
+    if ((start.getMonth() === end.getMonth()) && (start.getFullYear() === end.getFullYear())) {
+        // if months and years are the same
+        title = monthNames[start.getMonth()].toUpperCase();
+        sub = start.getFullYear();
+    } else if ((start.getMonth() !== end.getMonth()) && (start.getFullYear() === end.getFullYear())) {
+        // if months are different but the years are the same
+        title = monthNames[start.getMonth()].slice(0, 3).toUpperCase() + " - " + monthNames[end.getMonth()].slice(0, 3).toUpperCase();
+        sub = start.getFullYear();
+    } else {
+        //if months and years are different
+        title = monthNames[start.getMonth()].slice(0, 3).toUpperCase() + " - " + monthNames[end.getMonth()].slice(0, 3).toUpperCase();
+        sub = start.getFullYear() + "-" + end.getFullYear();
+    }
+    monthShown.innerHTML = title + "<small>" + sub + "</small>";
 
     for (let i = 0; i < 7; i++) {
         const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);

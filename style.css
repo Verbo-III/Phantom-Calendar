@@ -114,6 +114,7 @@ body {
     margin-bottom: 8px;
 }
 
+.month { white-space: nowrap; }
 
 .dayName span {
     text-align: center;
@@ -225,6 +226,7 @@ body {
 }
 
 /* Detail Strip */
+
 .detail {
     margin-top: 28px;
     background-color: var(--paper);
@@ -247,6 +249,8 @@ body {
     font-weight: 700;
     font-size: 15px;
 }
+
+/* Menu */
 
 .menuButton {
     visibility: visible;
