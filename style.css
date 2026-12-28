@@ -114,7 +114,9 @@ body {
     margin-bottom: 8px;
 }
 
-.month { white-space: nowrap; }
+.month {
+    white-space: nowrap;
+}
 
 .dayName span {
     text-align: center;
@@ -236,18 +238,99 @@ body {
     clip-path: polygon(0 0, 100% 6%, 98% 100%, 1% 94%)
 }
 
-.detail h2 {
+.detail #detailTitle {
     margin: 0;
     font-family: Anton, Impact, sans-serif;
     font-size: clamp(26px, 6vw, 40px);
     font-weight: 400;
 }
 
-.detail p {
+.detail #detailSub {
     margin: 6px 0 0;
     font-family: Arial, sans-serif;
     font-weight: 700;
     font-size: 15px;
+}
+
+.detail .sched {
+    display: none;
+}
+
+.detail.week #detailSub {
+    display: none;
+}
+
+.detail.week {
+    margin-top: 35px;
+    height: auto;
+    clip-path: polygon(0 0, 100% 6%, 98% 100%, 1% 97%)
+}
+
+.detail.week .sched {
+    border-width: 10px;
+    border-style: solid;
+    display: block;
+    text-align: center;
+    clip-path: polygon(2% 0%, 100% 2%, 98% 100%, 0 98%)
+}
+
+.detail.week #taskInput {
+    margin-top: 15px;
+    width: clamp(50px, 50vw, 250px);
+    border-color: var(--red);
+    border-width: 10px;
+    font-style: italic;
+    clip-path: polygon(0 0, 100% 6%, 98% 100%, 2% 90%);
+}
+
+.detail.week #addTask {
+    appearance: none;
+    position: relative;
+    top: 3px;
+    border-style: solid;
+    border-top-color: var(--red);
+    border-bottom-color: var(--ink);
+    border-left-color: var(--red);
+    border-right-color: var(--ink);
+    border-width: 8px;
+    rotate: 10deg;
+    clip-path: polygon(0 0, 100% 6%, 90% 100%, 2% 85%);
+    font-family: Anton, Impact, sans-serif;
+    transition: transform .12s;
+}
+
+.detail.week #addTask:hover {
+    transform: scale(1.1) rotate(-10deg);
+    border-top-color: var(--ink);
+    border-left-color: var(--ink);
+}
+
+.detail.week #taskList {
+    list-style-type: none;
+    position: relative;
+    right: 20px;
+}
+
+.detail.week li {
+    display: flex;
+    color: var(--paper);
+    padding: 5px;
+    background-color: var(--dim);
+    margin: 10px;
+    clip-path: polygon(0 4%, 97% 0, 100% 94%, 3% 100%);
+    rotate: -0.3deg;
+    border-left:#0a0a0a solid 15px;
+    border-bottom: #0a0a0a solid 10px;
+}
+
+.detail.week li:nth-child(3n) {
+    clip-path: polygon(3% 0, 100% 5%, 96% 100%, 0 96%);
+    rotate: 0.3deg;
+}
+
+.detail.weel li:nth-child(5n) {
+    clip-path: polygon(0 0, 95% 4%, 100% 100%, 4% 95%);
+    rotate: -0.3deg;
 }
 
 /* Menu */
@@ -293,21 +376,30 @@ body {
     translate: -100%;
     background-color: var(--red);
     height: clamp(85px, 15vw, 180px);
-    width: clamp(85px, 20vw, 180px);;
+    width: clamp(85px, 20vw, 180px);
+    ;
     display: inline-block;
     transition: transform;
 }
 
-.open {animation: slideIn 0.3s ease-out forwards}
+.open {
+    animation: slideIn 0.3s ease-out forwards
+}
 
-.close {animation: slideOut 0.2s ease-out forwards}
+.close {
+    animation: slideOut 0.2s ease-out forwards
+}
 
 @keyframes slideIn {
-    to{transform: translateX(100%)}
+    to {
+        transform: translateX(100%)
+    }
 }
 
 @keyframes slideOut {
-    from{transform: translateX(100%)}
+    from {
+        transform: translateX(100%)
+    }
 }
 
 .menuText {
@@ -320,7 +412,7 @@ body {
 
 .menuContent .menuText:hover {
     cursor: pointer;
-    background: linear-gradient(to right, rgba(0,0,0,0), black);
+    background: linear-gradient(to right, rgba(0, 0, 0, 0), black);
     background-color: var(--paper);
     color: var(--ink);
     font-family: Anton, Impact, sans-serif;

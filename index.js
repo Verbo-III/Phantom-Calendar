@@ -176,7 +176,14 @@ function renderWeek() {
         // For accessibility
         dayTiles.setAttribute("aria-label", days[dow] + ", " + monthNames[month] + " " + day + ", " + year);
 
-        dayTiles.addEventListener("click", () => pick(year, month, day));
+        dayTiles.addEventListener("click", () => schedFeature(year, month, day));
         grid.appendChild(dayTiles);
     }
+}
+
+function schedFeature(year, month, day){
+    selected = { year: year, month: month, day: day };
+    document.getElementById("detailTitle").textContent = monthNames[month] + " " + day;
+    render();
+    grid.querySelector(".selected").focus();
 }
