@@ -262,7 +262,6 @@ body {
 
 .detail.week {
     margin-top: 35px;
-    height: auto;
     clip-path: polygon(0 0, 100% 6%, 98% 100%, 1% 97%)
 }
 
@@ -270,6 +269,7 @@ body {
     border-width: 10px;
     border-style: solid;
     display: block;
+    height: auto;
     text-align: center;
     clip-path: polygon(2% 0%, 100% 2%, 98% 100%, 0 98%)
 }
@@ -313,6 +313,7 @@ body {
 
 .detail.week li {
     display: flex;
+    justify-content: space-between;
     color: var(--paper);
     padding: 5px;
     background-color: var(--dim);
@@ -321,6 +322,11 @@ body {
     rotate: -0.3deg;
     border-left:#0a0a0a solid 15px;
     border-bottom: #0a0a0a solid 10px;
+    transition: transform 0.12s;
+}
+
+.detail.week li:hover {
+    transform: scale(1.05)
 }
 
 .detail.week li:nth-child(3n) {
@@ -328,9 +334,29 @@ body {
     rotate: 0.3deg;
 }
 
-.detail.weel li:nth-child(5n) {
+.detail.week li:nth-child(5n) {
     clip-path: polygon(0 0, 95% 4%, 100% 100%, 4% 95%);
     rotate: -0.3deg;
+}
+
+.detail.week .deleteButton {
+    appearance: none;
+    background-color: var(--red);
+    color: var(--paper);
+    font-family: Anton, Impact, sans-serif;
+    font-size: 15px;
+    padding: 0px 7px;
+    margin-right: 15px;
+    border-width: 3px;
+    border-style: solid;
+    border-bottom:#0a0a0a;
+    border-left: #0a0a0a;
+    transition: transform;
+}
+
+.detail.week .deleteButton:hover {
+    color: rgb(73, 0, 0);
+    transform: scale(1.1)
 }
 
 /* Menu */

@@ -10,8 +10,12 @@ const menuButton = document.getElementById("menuButton");
 const menuContent = document.getElementById("menuContent");
 const selMonth = document.getElementById("selMonth");
 const selWeek = document.getElementById("selWeek");
-let mode = "month";
+const addButton = document.getElementById("addTask");
+const taskList = document.getElementById("taskList");
+const taskInput = document.getElementById("taskInput");
+let mode = "week";
 let weekAnchor = new Date();
+const allTasks = JSON.parse(localStorage.getItem("tasksByDate")) || {};
 
 // Menu
 menuButton.onclick = function () {
@@ -50,15 +54,16 @@ document.getElementById("next").onclick = function () {
     render();
 }
 
+// Select Month in Menu
 document.getElementById("selMonth").onclick = function () {
     if (mode === "week") {
         viewDate.setFullYear(weekAnchor.getFullYear(), weekAnchor.getMonth(), 1);
     }
     mode = "month";
-    mode = "month";
     render();
 }
 
+// Select Week in Menu
 document.getElementById("selWeek").onclick = function () {
     weekAnchor = selected
         ? new Date(selected.year, selected.month, selected.day)
@@ -74,8 +79,13 @@ function render() {
     selWeek.classList.toggle("selectedMode", mode === "week");
     detail.classList.toggle("week", mode === "week");
 
-    if (mode === "month") renderMonth()
-    else renderWeek();
+    if (mode === "month") {
+        renderMonth()
+    } else {
+        renderWeek();
+    }
+
+    showTasks();
 }
 
 // Render Month
@@ -129,7 +139,6 @@ function pick(year, month, day) {
 }
 
 // Render Week
-
 function renderWeek() {
     const start = new Date(weekAnchor.getFullYear(), weekAnchor.getMonth(), weekAnchor.getDate() - weekAnchor.getDay());
     const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
@@ -176,14 +185,75 @@ function renderWeek() {
         // For accessibility
         dayTiles.setAttribute("aria-label", days[dow] + ", " + monthNames[month] + " " + day + ", " + year);
 
-        dayTiles.addEventListener("click", () => schedFeature(year, month, day));
+        dayTiles.addEventListener("click", () => pick(year, month, day));
         grid.appendChild(dayTiles);
     }
 }
 
-function schedFeature(year, month, day){
-    selected = { year: year, month: month, day: day };
-    document.getElementById("detailTitle").textContent = monthNames[month] + " " + day;
-    render();
-    grid.querySelector(".selected").focus();
+// Schedule Feature
+
+// Builds keys (Call everytime keys are needed)
+function dateKey(year, month, day) {
+    return year + "-" + month + "-" + day;
+}
+
+function showTasks() {
+    taskList.innerHTML = "";
+    if (!selected) return;
+
+    const key = dateKey(selected.year, selected.month, selected.day);
+    const tasks = allTasks[key] || [];
+
+    tasks.forEach(function (task, index) {
+        createTaskElement(task, index);
+    })
+}
+
+function addTask() {
+    const task = taskInput.value.trim();
+
+    if (!selected) {
+        alert("Pick a day first.");
+        return;
+    }
+    if (!task) {
+        alert("Type a task first dumbass.");
+        return;
+    }
+
+    const key = dateKey(selected.year, selected.month, selected.day);
+
+    if (!allTasks[key]) {
+        allTasks[key] = [];
+    }
+    allTasks[key].push(task);
+
+    saveTasks();
+    showTasks();
+    taskInput.value = "";
+}
+
+addButton.addEventListener("click", addTask);
+
+function createTaskElement(task, index) {
+    const listItem = document.createElement("li");
+    listItem.textContent = task;
+    taskList.appendChild(listItem);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "deleteButton";
+    deleteButton.textContent = "x";
+    listItem.appendChild(deleteButton);
+
+    deleteButton.addEventListener("click", function () {
+        const key = dateKey(selected.year, selected.month, selected.day);
+        allTasks[key].splice(index, 1);
+        saveTasks();
+        showTasks();
+    })
+}
+
+function saveTasks() {
+    localStorage.setItem("tasksByDate", JSON.stringify(allTasks));
+    console.log("saved:", localStorage.getItem("tasksByDate"));
 }
