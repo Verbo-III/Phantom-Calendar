@@ -15,7 +15,12 @@ const taskList = document.getElementById("taskList");
 const taskInput = document.getElementById("taskInput");
 let mode = "week";
 let weekAnchor = new Date();
-const allTasks = JSON.parse(localStorage.getItem("tasksByDate")) || {};
+const db = new Dexie("PhantomCalendar");
+
+// Database
+db.version(1).stores({
+    tasks: "++id, dateKey"
+});
 
 // Menu
 menuButton.onclick = function () {
@@ -191,25 +196,27 @@ function renderWeek() {
 }
 
 // Schedule Feature
-
 // Builds keys (Call everytime keys are needed)
 function dateKey(year, month, day) {
     return year + "-" + month + "-" + day;
 }
 
-function showTasks() {
-    taskList.innerHTML = "";
-    if (!selected) return;
+async function showTasks() {
+    if (!selected){
+        taskList.innerHTML = "";
+        return;
+    } 
 
     const key = dateKey(selected.year, selected.month, selected.day);
-    const tasks = allTasks[key] || [];
+    const tasks = await db.tasks.where("dateKey").equals(key).toArray();
 
-    tasks.forEach(function (task, index) {
-        createTaskElement(task, index);
+    taskList.innerHTML = "";
+    tasks.forEach(function (task) {
+        createTaskElement(task);
     })
 }
 
-function addTask() {
+async function addTask() {
     const task = taskInput.value.trim();
 
     if (!selected) {
@@ -223,21 +230,17 @@ function addTask() {
 
     const key = dateKey(selected.year, selected.month, selected.day);
 
-    if (!allTasks[key]) {
-        allTasks[key] = [];
-    }
-    allTasks[key].push(task);
-
-    saveTasks();
-    showTasks();
+    await db.tasks.add({dateKey: key, text: task});
+   
     taskInput.value = "";
+    showTasks();
 }
-
+// Waits for the add button to be pressed
 addButton.addEventListener("click", addTask);
 
-function createTaskElement(task, index) {
+function createTaskElement(task) {
     const listItem = document.createElement("li");
-    listItem.textContent = task;
+    listItem.textContent = task.text;
     taskList.appendChild(listItem);
 
     const deleteButton = document.createElement("button");
@@ -245,15 +248,8 @@ function createTaskElement(task, index) {
     deleteButton.textContent = "x";
     listItem.appendChild(deleteButton);
 
-    deleteButton.addEventListener("click", function () {
-        const key = dateKey(selected.year, selected.month, selected.day);
-        allTasks[key].splice(index, 1);
-        saveTasks();
+    deleteButton.addEventListener("click", async function () {
+        await db.tasks.delete(task.id);
         showTasks();
     })
-}
-
-function saveTasks() {
-    localStorage.setItem("tasksByDate", JSON.stringify(allTasks));
-    console.log("saved:", localStorage.getItem("tasksByDate"));
 }
